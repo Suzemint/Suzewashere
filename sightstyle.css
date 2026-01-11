@@ -1,0 +1,154 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #e3e3db;
+    height: 100vh;
+    overflow: hidden;
+}
+
+a, p {
+    text-decoration: none;
+    color: #1f1f1f;
+    font-family: "Inter", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02rem;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+nav, footer {
+    position: absolute;
+    left: 0;
+    width: 100vw;
+    padding: 2em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+}
+
+nav {
+    top: 0;
+}
+
+footer {
+    bottom: 0;
+}
+
+.blur-intro {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(50px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.5s ease;
+}
+.loader-text {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    /* REMOVED: will-change: transform; */ 
+}
+
+.gallery {
+    position: relative;
+    width: 500px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-origin: center;
+    /* REMOVED: will-change: transform; */
+    transform-style: preserve-3d;
+}
+
+.card {
+    position: absolute;
+    width: 45px;
+    height: 60px;
+    border-radius: 4px;
+    transform-origin: center;
+    /* REMOVED: will-change: transform; */
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    overflow: hidden;
+    z-index: 10;
+    cursor: pointer; /* Add visual hint for click */
+}
+
+/* 🛑 FINAL FIX: Define a stable 2D hit area using a pseudo-element */
+.card::before {
+    content: '';
+    position: absolute;
+    /* Center a solid click area in the middle of the card */
+    top: 25%;
+    left: 10%;
+    width: 80%;
+    height: 50%; /* Give it plenty of vertical space */
+    
+    /* CRITICAL: Ensure this element is the only thing receiving the click event */
+    pointer-events: all; 
+    
+    /* Ensure it's on top of the image */
+    z-index: 999;
+    
+    /* For debugging, you can temporarily uncomment this: */
+    /* background-color: rgba(255, 0, 0, 0.2); */
+}
+
+/* Now, ensure the image doesn't interfere with the new click area */
+.card img {
+    /* Revert pointer-events: none, as the ::before pseudo-element handles the click now */
+    /* The image itself is now positioned behind the '::before' hit area */
+    pointer-events: auto; 
+}
+
+
+.title-container {
+    position: fixed;
+    bottom: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 42px;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.title-container p {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 36px;
+    letter-spacing: -0.05rem;
+}
+
+.word {
+    position: relative;
+    display: inline-block;
+    will-change: transform;
+}

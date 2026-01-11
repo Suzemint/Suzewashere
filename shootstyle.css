@@ -1,0 +1,173 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap");
+
+@font-face {
+    font-family: 'myfont';
+    src: url('assets/kobuzan-cy-grotesk-grand-dark.otf') format('opentype');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* --- NAVIGATION --- */
+.nav-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    pointer-events: none; 
+    z-index: 100;
+}
+
+.nav-trigger-wrapper {
+    position: relative;
+    margin-top: 2rem;
+    padding: 8px 20px; /* This is your small "Initial Box" hit area */
+    pointer-events: auto; 
+    cursor: pointer;
+    z-index: 101;
+}
+
+.nav-label-link {
+    text-decoration: none;
+    z-index: 105;
+    position: relative;
+}
+
+.nav-label {
+    text-transform: uppercase;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+}
+
+/* FIXED ANIMATION STRATEGY: 
+   We use fixed position from the start so the browser doesn't 
+   glitch during the transition.
+*/
+.green-expansion-bg {
+    position: fixed;
+    /* Starting position: aligned with the nav-trigger-wrapper */
+    top: 2rem; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;  /* Match initial label width */
+    height: 30px; /* Match initial label height */
+    background-color: #aaa692;
+    /* High-quality bezier for that "premium" feel */
+    transition: all 0.7s cubic-bezier(0.85, 0, 0.15, 1);
+    z-index: 100;
+    border-radius: 2px;
+    pointer-events: none; 
+}
+
+/* HOVER STATE: Expand to cover the whole screen */
+.nav-trigger-wrapper:hover .green-expansion-bg {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    transform: translateX(0); /* Remove the centering offset */
+    border-radius: 0;
+}
+
+/* REVEALED TEXT */
+.reveal-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -45%);
+    width: 100%;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+    font-family: "myfont", sans-serif;
+    color: #000;
+    z-index: 110;
+    pointer-events: none;
+}
+
+.blur-intro {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(50px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.5s ease;
+}
+.loader-text {
+    font-family: 'DM Mono';
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.reveal-text h2 {
+    font-size: 8vw;
+    text-transform: uppercase;
+    line-height: 0.9;
+}
+
+.reveal-text p {
+    text-transform: uppercase;
+    font-family: "DM Mono", monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+}
+
+.reveal-subtext {
+    margin-top: 1rem;
+    font-family: "DM Mono", monospace;
+    font-size: 14px;
+}
+
+/* Show text only when expanded */
+.nav-trigger-wrapper:hover ~ .reveal-text {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%);
+    transition-delay: 0.2s;
+}
+
+/* MAIN HEADER */
+.header {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity 0.5s ease; 
+}
+
+.header h1 {
+    text-transform: uppercase;
+    font-family: "myfont";
+    font-size: 7.5vw;
+    letter-spacing: -0.025em;
+    line-height: 1;
+}
